@@ -264,17 +264,17 @@ PORTFOLIO.entries = [
     links:[{ label:'Code', url:'https://github.com/Bhupesh-Khordia/Enhanced-LAA-Net' }] },
 
   /* ── Side quests ──────────────────────────────────────── */
-  { id:'vectorledger', category:'side-quests', status:'ongoing',
-    title:'VectorLedger',
-    summary:'Prove that deleted or restricted RAG data is no longer retrievable, across every store your pipeline copied it into.',
-    tags:['Apache-2.0','v0.2'], date:'Sep 2026 – present',
-    skillIds:['backend','rag','distributed','databases','apis','containers'], toolIds:['python','fastapi','postgresql','qdrant','redis','docker'],
+  { id:'linux-themer', category:'side-quests', status:'past',
+    title:'linux-themer',
+    summary:'Theme a whole GNOME desktop from one folder, and take it all back off again, exactly as it was.',
+    tags:['GNOME','CLI + TUI','Two profiles'], date:'Nov 2026',
+    skillIds:['linux'], toolIds:['python'],
     details:{
-      'The annoyance':'When a document is deleted or its permissions change, its chunks, vectors and cached answers usually live on in other stores, and nobody can prove they are gone.',
-      'The solution':'A self-hosted consistency controller that sits beside an existing RAG pipeline. It receives lifecycle events, reconciles PostgreSQL, Qdrant and Redis, scans them independently for stale records, and emits signed, tamper-evident receipts.',
-      'How it works':'Immutable document identity with monotonic versions, idempotent deletion and ACL propagation, immediate or reversible scheduled deletion with quarantine, metadata discovery of artifacts that were never registered, and periodic anti-entropy reconciliation behind a tenant-scoped API and CLI.',
-      'Next step':'A connector conformance kit, retry and backoff policy, Azure AI Search and Elasticsearch connectors, and KMS-backed signing.'
-    }, links:[{ label:'Repository', url:'https://github.com/mrhello291/VectorLedger' }] },
+      'The annoyance':'Theming GNOME by hand means copying files into half a dozen folders, setting dozens of keys and installing extensions, and then never quite knowing how to undo it.',
+      'The solution':'A profile is one folder with everything a look needs: shell theme, GTK and Qt styling, icons, pointer, fonts, wallpapers, sounds, extensions and per-app tweaks. themer apply puts it in place; themer remove puts back exactly what you had, even after the profile folder is gone.',
+      'How it works':'Each area only describes the changes it wants, and ten kinds of operation know how to apply, check and undo themselves. Every change goes through a crash-safe journal into a ledger that records what was there before, so applying, editing, switching profiles and switching a part off are all one diff against it. Change something yourself and themer stops managing it.',
+      'What ships':'Graphite (neutral greys on frosted glass) and an unofficial Catppuccin Mocha profile, a themer ui to see and switch off every part, and themer doctor to check that everything is still in place.'
+    }, links:[{ label:'Code', url:'https://github.com/mrhello291/linux-themer' }] },
   { id:'raiseradar', category:'side-quests', status:'past',
     title:'RaiseRadar',
     summary:'Finds startups that just raised a Series B or C, checks whether they are hiring, and lists every open role in one filterable page.',
@@ -286,6 +286,17 @@ PORTFOLIO.entries = [
       'What you get':'A searchable HTML report with filters for round, region, work mode, level and experience, a hiring-history line showing which companies are ramping up, and a tracker for the roles you applied to.',
       'How it runs':'Locally, as a Docker container that refreshes itself, or as a fork that rebuilds on GitHub Pages twice a day through GitHub Actions.'
     }, links:[{ label:'Code', url:'https://github.com/mrhello291/RaiseRadar' }] },
+  { id:'vectorledger', category:'side-quests', status:'past',
+    title:'VectorLedger',
+    summary:'Prove that deleted or restricted RAG data is no longer retrievable, across every store your pipeline copied it into.',
+    tags:['Apache-2.0','v0.2'], date:'Sep – Nov 2026',
+    skillIds:['backend','rag','distributed','databases','apis','containers'], toolIds:['python','fastapi','postgresql','qdrant','redis','docker'],
+    details:{
+      'The annoyance':'When a document is deleted or its permissions change, its chunks, vectors and cached answers usually live on in other stores, and nobody can prove they are gone.',
+      'The solution':'A self-hosted consistency controller that sits beside an existing RAG pipeline. It receives lifecycle events, reconciles PostgreSQL, Qdrant and Redis, scans them independently for stale records, and emits signed, tamper-evident receipts.',
+      'How it works':'Immutable document identity with monotonic versions, idempotent deletion and ACL propagation, immediate or reversible scheduled deletion with quarantine, metadata discovery of artifacts that were never registered, and periodic anti-entropy reconciliation behind a tenant-scoped API and CLI.',
+      'If I pick it back up':'A connector conformance kit, retry and backoff policy, Azure AI Search and Elasticsearch connectors, and KMS-backed signing.'
+    }, links:[{ label:'Repository', url:'https://github.com/mrhello291/VectorLedger' }] },
   { id:'next-cf-problem', category:'side-quests', status:'past',
     title:'Next CF Problem',
     summary:'Picking the next Codeforces problem shouldn’t take longer than solving it. Recommends recent unsolved problems near your rating, tags hidden.',
@@ -332,14 +343,16 @@ PORTFOLIO.entries = [
     }, links:[{ label:'Pull request', url:'https://github.com/divyaagrawal261/E-Commerce-Frontend/pull/5' }] },
 
   /* ── Fun projects ─────────────────────────────────────── */
-  { id:'sediment', category:'fun-projects', status:'ongoing',
-    title:'Sediment',
-    summary:'A shared 2D world where each day’s letters get buried under a new layer of sand. Dig down and you go back in time.',
-    tags:['Multiplayer web game','Private for now'], date:'Oct 2026 – present',
-    skillIds:['frontend','backend'], toolIds:['typescript','react'],
+  { id:'conquestaa', category:'fun-projects', status:'ongoing',
+    title:'Conquestaa',
+    summary:'Build a trap vault. Break into everyone else’s. Climb from village to ruler of the world.',
+    tags:['Multiplayer web game','Private for now'], date:'Nov 2026 – present',
+    skillIds:['frontend','backend','apis','databases'], toolIds:['typescript','react'],
     details:{
-      'The idea':'Once a day you write a letter and leave it anywhere on the planet. At midnight UTC a fresh layer of sand settles over the whole world, so every block you dig down is one day further into the past.',
-      'Where it is':'Still under wraps. More details when it launches.'
+      'The idea':'Every player owns a village guarded by a trap vault they design. Players are grouped into kingdoms of 20: raid the villages of your kingdom for points, clear your throne’s vault to take it, then challenge the seat above, all the way to the World Crown. Each month the season ends, the holders go into the Hall of Fame and everyone starts again.',
+      'How it works':'Vaults are deterministic grid puzzles: saws bounce, guards patrol, spikes and turrets fire on a rhythm and plates hold doors open. The browser runs the heist live but sends only the moves; the server replays them to decide the result, so wins can’t be faked, and owners must beat their own vault before it goes live. Every attempt is kept as a replay, and the hierarchy of seats grows with the player count.',
+      'Built with':'A TypeScript monorepo: a shared rules package with the simulation, solver and vault generator, a Node, Hono and SQLite server, and a Vite, React and Tailwind client with a canvas-drawn board and synthesized sound.',
+      'Where it is':'Playable, with training grounds and a field guide for new players. A live end-of-season final is next.'
     }, links:[] },
   { id:'simple-quad', category:'fun-projects', status:'past',
     title:'Simple Quad',
@@ -418,6 +431,7 @@ PORTFOLIO.skills = [
   {id:'frontend',name:'Frontend development',category:'web'},
   {id:'dashboards',name:'Data dashboards',category:'web'},
   {id:'distributed',name:'Distributed consistency',category:'systems'},
+  {id:'linux',name:'Linux desktop & tooling',category:'systems'},
   {id:'deployment',name:'Cloud deployment',category:'cloud'},
   {id:'containers',name:'Containers & orchestration',category:'cloud'},
   {id:'control',name:'Control systems',category:'robotics'},
@@ -426,7 +440,7 @@ PORTFOLIO.skills = [
 // A tool can support several skills. Connections appear only when that work
 // entry explicitly includes BOTH the toolId and the relevant skillId.
 PORTFOLIO.tools = [
-  {id:'python',name:'Python',skillIds:['nlp','tabular','agents','deep-learning','apis','data-pipelines']},
+  {id:'python',name:'Python',skillIds:['nlp','tabular','agents','deep-learning','apis','data-pipelines','linux']},
   {id:'gbdt',name:'LightGBM / CatBoost / XGBoost',skillIds:['tabular']},
   {id:'modal',name:'Modal',skillIds:['deployment','tabular']},
   {id:'pytorch',name:'PyTorch',skillIds:['deep-learning','tabular','generative','alignment']},
